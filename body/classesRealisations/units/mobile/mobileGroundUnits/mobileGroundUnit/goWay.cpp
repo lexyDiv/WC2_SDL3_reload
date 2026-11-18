@@ -34,6 +34,7 @@ void MobileGroundUnit::goWay()
                 double saveSpeedTale = this->speedTale;
                 this->getDeltasXY(this->nextCell);
                 this->cell->groundUnit = nullptr;
+                this->prevCell = this->cell;
                 this->cell = this->nextCell;
                 this->nextCell = this->wayIndex ? this->way.getItem(this->wayIndex - 1) : nullptr;
                 this->cell->groundUnit = this;

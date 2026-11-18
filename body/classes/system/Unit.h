@@ -19,6 +19,7 @@ public:
   virtual ~Unit() {};
 
   Cell *cell = nullptr;
+  Cell *prevCell = nullptr;
   bool focus = false;
   virtual bool create(Cell *c, bool isComplite = false, bool isNew = false) {return true;};
   virtual bool create(int x, int y, double width, double height, Unit *father, Cell *c = nullptr) {return true;};

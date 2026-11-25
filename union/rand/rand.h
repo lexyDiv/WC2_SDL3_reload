@@ -1,12 +1,16 @@
 #include "in.h"
 
-
+std::random_device rd;
+std::mt19937 gen(rd());
 
 int intRand(int start, int finish)
 {
-    int random_number = (std::rand() % finish) + start; // rand() return a number between ​0​ and RAND_MAX
-                                                        // std::string ret = "random = " + std::to_string(random_number);
-                                                        // printf(ret.c_str());
+
+    std::uniform_int_distribution<> distrib(start, finish - 1);
+    int random_number = distrib(gen);
+    // int random_number = (std::rand() % finish) + start; // rand() return a number between ​0​ and RAND_MAX
+    // std::string ret = "random = " + std::to_string(random_number);
+    // printf(ret.c_str());
     return random_number;                               // random_number;
 };
 
@@ -22,14 +26,12 @@ struct Delta
     double deltaY;
 };
 
-
 Delta getDeltas(PointF a, PointF b)
 {
     double deltaX = b.x - a.x;
     double deltaY = b.y - a.y;
     return {deltaX, deltaY};
 }
-
 
 Delta getDeltas(PointF &a, PointF &b)
 {
@@ -45,9 +47,6 @@ Delta getDeltas(PointF *a, PointF *b)
     return {deltaX, deltaY};
 }
 
-
-
-
 double getDis(Delta &del)
 {
     double c = sqrt(del.deltaX * del.deltaX + del.deltaY * del.deltaY);
@@ -60,14 +59,11 @@ double getDis(Delta &del)
 //     return c;
 // };
 
-
 double getDis(Delta *del)
 {
     double c = sqrt(del->deltaX * del->deltaX + del->deltaY * del->deltaY);
     return c;
 };
-
-
 
 double getConor(Delta &del)
 {
@@ -75,14 +71,11 @@ double getConor(Delta &del)
     return conorData;
 };
 
-
-
 double getConor(Delta *del)
 {
     double conorData = atan2(del->deltaY, del->deltaX);
     return conorData;
 };
-
 
 double radToDeg(double rad)
 {

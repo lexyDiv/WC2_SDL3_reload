@@ -38,6 +38,15 @@ int main()
         thDatas.push(td);
     }
 
+
+       // int hz = intRand(0, 10);
+        // std::random_device rd;
+        // std::mt19937 gen(rd());
+       // std::uniform_int_distribution<> distrib(0, 10);
+        int random_number = intRand(0, 10);
+
+            console.log(random_number);
+
     while (!quit)
     {
 

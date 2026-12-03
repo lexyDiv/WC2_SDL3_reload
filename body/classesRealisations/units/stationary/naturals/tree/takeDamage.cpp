@@ -9,6 +9,7 @@ void Tree::takeDamageByPeon(int damage)
     if (this->hp <= 0)
     {
        // this->gf->savePushOnTrups(this);
+       this->hp = 0;
        this->gf->trupsOnDelete.push(this);
     }
     damage_mt.unlock();

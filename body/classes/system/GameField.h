@@ -58,37 +58,37 @@ public:
     string path;
     int type;
     int miniMapUpdateVer = 0;
-    float gabarit = 0;
-    float screenWidth = 720;
-    float screenHeight = 720;
+    double gabarit = 0;
+    double screenWidth = 720;
+    double screenHeight = 720;
     double cellSize = this->screenHeight / 15;
     Delta delta = {deltaX : cellSize, deltaY : cellSize};
     double degDis = getDis(delta); // 67.882251;
-    float x = 0;
-    float y = 48;
-    float centerX = this->screenWidth / 2;  //+ this->x;
-    float centerY = this->screenHeight / 2; //+ this->y;
-    float offsetX = 0;
-    float offsetY = 0;
-    float drawDeltaX = 0;
-    float drawDeltaY = 0;
-    float drawOffsetX = 0;
-    float drawOffsetY = 0;
-    float width = 0;
-    float height = 0;
-    float offsetStep = 20;
+    double x = 0;
+    double y = 48;
+    double centerX = this->screenWidth / 2;  //+ this->x;
+    double centerY = this->screenHeight / 2; //+ this->y;
+    double offsetX = 0;
+    double offsetY = 0;
+    double drawDeltaX = 0;
+    double drawDeltaY = 0;
+    double drawOffsetX = 0;
+    double drawOffsetY = 0;
+    double width = 0;
+    double height = 0;
+    double offsetStep = 20;
     bool init = false;
 
     double createCount = 0.0;
     ////////////////////////////// => miniMap
-    float miniMapX = 732;
-    float miniMapY = 5;
-    float miniMapGab = 200;
-    float miniMapClickX = 0;
-    float miniMapClickY = 0;
+    double miniMapX = 732;
+    double miniMapY = 5;
+    double miniMapGab = 200;
+    double miniMapClickX = 0;
+    double miniMapClickY = 0;
     bool miniMapClick = false;
-    float miniMapWinGab = 0;
-    float mcs = 0.0f;
+    double miniMapWinGab = 0;
+    double mcs = 0.0f;
     double dx = 0;
     double dy = 0;
     //////////////////////////// <= miniMap
@@ -113,18 +113,24 @@ public:
 private:
 };
 
-struct FieldClick
+class FieldClick
 {
+    public:
+    FieldClick(double x, double y) {
+         this->firstX = x;
+         this->firstY = y;
+    };
     Point clickPoint;
     bool isFieldClickHold = false;
+    int tiks = 0;
     int time = 10;
     bool up = false;
-    float firstX, firstY, secX, secY, gabX, gabY;
+    double firstX, firstY, secX, secY, gabX, gabY;
     void moveControl(int cursorX, int cursorY)
     {
 
-        float X = this->clickPoint.x;
-        float Y = this->clickPoint.y;
+        double X = this->clickPoint.x;
+        double Y = this->clickPoint.y;
         if (X <= cursorX)
         {
             this->firstX = X;

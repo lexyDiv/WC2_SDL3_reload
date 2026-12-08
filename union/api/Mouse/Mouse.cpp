@@ -2,7 +2,7 @@
 
 // => out.h
 
-void Mouse::move(int x, int y)
+void Mouse::move(double x, double y)
 {
     this->x = x * ctx.scaleIndexX;
     this->y = y * ctx.scaleIndexY;

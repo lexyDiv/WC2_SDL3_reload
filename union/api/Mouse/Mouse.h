@@ -7,12 +7,12 @@
 class Mouse
 {
    public:
-   float x;
-   float y;
+   double x;
+   double y;
    bool leftKey = false;
    bool rightKey = false;
    bool midKey = false;
-   void move(int x, int y);
+   void move(double x, double y);
    void pressKey(int keyCode);
    void upKey(int keyCode);
 

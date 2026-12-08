@@ -62,20 +62,29 @@ void GameField::offsetControl()
     bool clickRight = mouse.rightKeyDown;
     bool clickRightUp = mouse.rightKeyUp;
 
-    int x = mouse.x;
-    int y = mouse.y;
+    double x = mouse.x;
+    double y = mouse.y;
 
-    float drawDeltaX = this->drawDeltaX;
-    float drawDeltaY = this->drawDeltaY;
+    // float drawDeltaX = this->drawDeltaX;
+    // float drawDeltaY = this->drawDeltaY;
 
-    if (clickLeft)
+    if (clickLeft && 
+        x < this->screenWidth &&
+        y > this->y)
     {
-        
+        this->fieldClick = new FieldClick(x - this->drawDeltaX, y - this->drawDeltaY);
     }
-    else if (clickLeftUp)
+    else if (clickLeftUp && this->fieldClick)
     {
+        console.log(this->fieldClick->tiks);
+        delete this->fieldClick;
+        this->fieldClick = nullptr;
+    }
 
-
+    if (this->fieldClick)
+    {
+        this->fieldClick->tiks++;
+       // console.log(this->fieldClick->tiks);
     }
 
     ////////////////////////////////////////////////////////////////// => VREMENNO DEBUG !!!!
@@ -119,7 +128,7 @@ void GameField::offsetControl()
     //     if (xIndex < this->gabarit && yIndex < this->gabarit && x < 721)
     //     {
     //         Cell *tc = this->field.getItemPtr(yIndex)->getItem(xIndex);
-    //         if (tc->groundUnit 
+    //         if (tc->groundUnit
     //           //  && tc->groundUnit->type == "life"
     //         )
     //         {
@@ -149,16 +158,15 @@ void GameField::offsetControl()
     //             }
     //             this->focusUnit = nullptr;
 
-
     //             Unit *u = new TownHall;
     //             u->fraction = this->game->fractions.getItem(0);
-    //             bool ok = u->get4x4myCells(tc); 
+    //             bool ok = u->get4x4myCells(tc);
     //             if (ok)
     //             {
     //                 console.log("ok");
     //                 u->create(tc, true, true);
     //             }
-    //             else 
+    //             else
     //             {
     //                 delete u;
     //                 u = nullptr;
@@ -184,5 +192,4 @@ void GameField::offsetControl()
 
     //     }
     // }
-
 }

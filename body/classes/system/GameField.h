@@ -98,6 +98,7 @@ public:
     //////////////// <= fieldClick
 
     FieldClick *fieldClick = nullptr;
+    FieldClick *prevFieldClick = nullptr;
     void savePushOnTrups(Unit *unit);
     ////////////////////////// => clasters
     Array<Array<Claster>> clasters;
@@ -121,6 +122,7 @@ class FieldClick
          this->firstY = y;
     };
     Point clickPoint;
+    Cell *cell = nullptr;
     bool isFieldClickHold = false;
     int tiks = 0;
     int time = 10;

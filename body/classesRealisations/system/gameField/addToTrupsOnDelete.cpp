@@ -1,5 +1,5 @@
 #include "activeShahtsControl.cpp"
-//=>out
+//=>fieldClickControl
 
 void GameField::addToTrupsOnDelete(Unit *unit)
 {

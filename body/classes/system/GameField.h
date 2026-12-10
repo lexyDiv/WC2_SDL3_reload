@@ -26,7 +26,7 @@ public:
     void getToTreeCellLineNumber();
     void getCellImageCellDrawIndexCellUnitInit();
     void getVectorCells(Cell *cell);
-   // void fieldClick();
+    void fieldClickControl();
     void fieldClickRight();
     void getPathes(string *path, int type);
     void createClasters();

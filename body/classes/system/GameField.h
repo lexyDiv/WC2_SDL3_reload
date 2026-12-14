@@ -123,11 +123,16 @@ class FieldClick
     };
     Point clickPoint;
     Cell *cell = nullptr;
-    bool isFieldClickHold = false;
+    
     int tiks = 0;
-    int time = 10;
+    int prevTiks = 0;
+    int time = 7;
     bool up = false;
     double firstX, firstY, secX, secY, gabX, gabY;
+    bool isZone = false;
+    bool isZoneCheckNeeded = false;
+    bool isDoubleClick = false;
+    bool isOneUnit = false;
     void moveControl(int cursorX, int cursorY)
     {
 

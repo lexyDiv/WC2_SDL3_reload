@@ -27,25 +27,61 @@ void GameField::fieldClickControl()
         this->fieldClick = new FieldClick(cx, cy);
         this->fieldClick->cell = tc;
     }
-    else if (clickLeftUp && this->fieldClick)
+    else if (clickLeftUp)
     {
+
+        if (this->fieldClick->isZone)
+        {
+            this->fieldClick->isZoneCheckNeeded = true;
+           // console.log("check zone");
+        }
+        else if (this->prevFieldClick &&
+                 this->prevFieldClick->prevTiks <= this->prevFieldClick->time &&
+                 this->fieldClick->tiks <= 3 &&
+                 this->prevFieldClick->cell == this->fieldClick->cell)
+        {
+            this->fieldClick->isDoubleClick = true;
+          //  console.log("double click !!!");
+        }
+
         if (this->prevFieldClick)
         {
-            if (this->prevFieldClick->tiks <= 5 &&
-                this->fieldClick->tiks <= 3 &&
-                this->prevFieldClick->cell == this->fieldClick->cell)
-            {
-                console.log("double click !!!");
-            }
             delete this->prevFieldClick;
-            this->prevFieldClick = nullptr;
+            console.log("delete");
         }
         this->prevFieldClick = this->fieldClick;
+        //  this->fieldClick = nullptr;
     }
 
-    if (this->fieldClick &&
-        this->fieldClick->tiks < this->fieldClick->time)
+    if (this->fieldClick)
     {
-        this->fieldClick->tiks++;
+        if (this->fieldClick->tiks <= this->fieldClick->time)
+        {
+            this->fieldClick->tiks++;
+        }
+        else if (this->fieldClick->tiks > this->fieldClick->time)
+        {
+            this->fieldClick->isZone = true;
+        }
+
+        //  console.log(this->fieldClick->tiks);
+
+        if (this->prevFieldClick &&
+            this->prevFieldClick->prevTiks > this->prevFieldClick->time &&
+            !this->fieldClick->isZoneCheckNeeded &&
+            !this->fieldClick->isDoubleClick &&
+            !this->fieldClick->isOneUnit &&
+            this->fieldClick == this->prevFieldClick)
+        {
+            this->fieldClick->isOneUnit = true;
+           // console.log("one unit");
+        }
+
+    }
+
+    if (this->prevFieldClick &&
+        this->prevFieldClick->prevTiks < this->prevFieldClick->time + 1)
+    {
+        this->prevFieldClick->prevTiks++;
     }
 }

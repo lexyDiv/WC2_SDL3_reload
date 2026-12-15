@@ -4,7 +4,6 @@
 class GameField
 {
 public:
-
     int fieldMidIndex = 0;
 
     GameField() {};
@@ -50,7 +49,7 @@ public:
 
     void trupsControl();
     void addToTrupsOnDelete(Unit *unit);
-    //void addToTraces(Trace *trace);
+    // void addToTraces(Trace *trace);
     void activeShahtsControl();
 
     Image *miniMap = nullptr;
@@ -94,7 +93,7 @@ public:
     //////////////////////////// <= miniMap
 
     ///////////////// => fieldClick
-   // bool isFieldClickHold = false;
+    // bool isFieldClickHold = false;
     //////////////// <= fieldClick
 
     FieldClick *fieldClick = nullptr;
@@ -116,14 +115,17 @@ private:
 
 class FieldClick
 {
-    public:
-    FieldClick(double x, double y) {
-         this->firstX = x;
-         this->firstY = y;
+public:
+    FieldClick(double x, double y)
+    {
+        this->firstX = x;
+        this->firstY = y;
+        this->clickPoint.x = x;
+        this->clickPoint.y = y;
     };
     Point clickPoint;
     Cell *cell = nullptr;
-    
+
     int tiks = 0;
     int prevTiks = 0;
     int time = 7;
@@ -133,8 +135,11 @@ class FieldClick
     bool isZoneCheckNeeded = false;
     bool isDoubleClick = false;
     bool isOneUnit = false;
-    void moveControl(int cursorX, int cursorY)
+    void moveControl(double cursorX, double cursorY, int minY, int maxX)
     {
+
+        double x = mouse.x;
+        double y = mouse.y;
 
         double X = this->clickPoint.x;
         double Y = this->clickPoint.y;
@@ -159,6 +164,18 @@ class FieldClick
             this->firstY = cursorY;
             this->secY = Y;
         }
+
+        if (y < minY)
+        {
+            this->firstY = this->firstY + (minY - y);
+        }
+
+        if (x > maxX)
+        {
+            double delX = x - maxX;
+            this->secX = this->secX - delX;
+        }
+
         this->gabX = this->secX - this->firstX;
         this->gabY = this->secY - this->firstY;
     };

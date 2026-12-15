@@ -14,13 +14,13 @@ void GameField::fieldClickControl()
     // float drawDeltaX = this->drawDeltaX;
     // float drawDeltaY = this->drawDeltaY;
 
+    double cx = x - drawDeltaX;
+    double cy = y - drawDeltaY;
+
     if (clickLeft &&
         x < this->screenWidth &&
         y > this->y)
     {
-
-        double cx = x - drawDeltaX;
-        double cy = y - drawDeltaY;
         int xIndex = cx / this->cellSize;
         int yIndex = cy / this->cellSize;
         Cell *tc = this->field.getItemPtr(yIndex)->getItem(xIndex);
@@ -32,8 +32,10 @@ void GameField::fieldClickControl()
 
         if (this->fieldClick->isZone)
         {
-            this->fieldClick->isZoneCheckNeeded = true;
-           // console.log("check zone");
+            // this->fieldClick->isZoneCheckNeeded = true;
+            delete this->fieldClick;
+            this->fieldClick = nullptr;
+            console.log("check zone");
         }
         else if (this->prevFieldClick &&
                  this->prevFieldClick->prevTiks <= this->prevFieldClick->time &&
@@ -41,13 +43,13 @@ void GameField::fieldClickControl()
                  this->prevFieldClick->cell == this->fieldClick->cell)
         {
             this->fieldClick->isDoubleClick = true;
-          //  console.log("double click !!!");
+            console.log("double click !!!");
         }
 
         if (this->prevFieldClick)
         {
             delete this->prevFieldClick;
-            console.log("delete");
+            //  console.log("delete");
         }
         this->prevFieldClick = this->fieldClick;
         //  this->fieldClick = nullptr;
@@ -59,9 +61,11 @@ void GameField::fieldClickControl()
         {
             this->fieldClick->tiks++;
         }
-        else if (this->fieldClick->tiks > this->fieldClick->time)
+        else if (this->fieldClick->tiks > this->fieldClick->time &&
+                 this->fieldClick != this->prevFieldClick)
         {
             this->fieldClick->isZone = true;
+            this->fieldClick->moveControl(cx, cy, this->y, this->screenWidth);
         }
 
         //  console.log(this->fieldClick->tiks);
@@ -74,9 +78,8 @@ void GameField::fieldClickControl()
             this->fieldClick == this->prevFieldClick)
         {
             this->fieldClick->isOneUnit = true;
-           // console.log("one unit");
+            console.log("one unit");
         }
-
     }
 
     if (this->prevFieldClick &&

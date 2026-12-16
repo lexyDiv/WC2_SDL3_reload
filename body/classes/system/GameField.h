@@ -26,7 +26,8 @@ public:
     void getCellImageCellDrawIndexCellUnitInit();
     void getVectorCells(Cell *cell);
     void fieldClickControl();
-    void fieldClickRight();
+    void checkOneFieldClick();
+    void checkZoneFieldClick();
     void getPathes(string *path, int type);
     void createClasters();
 

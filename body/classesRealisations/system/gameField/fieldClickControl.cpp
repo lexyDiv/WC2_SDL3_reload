@@ -1,5 +1,5 @@
 #include "addToTrupsOnDelete.cpp"
-//=>out
+//=>checkOneFieldClick
 
 void GameField::fieldClickControl()
 {

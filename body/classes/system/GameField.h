@@ -33,6 +33,8 @@ public:
 
     double getMinCellsDis(Cell *cell, Cell *cell2);
 
+    Cell *tc = nullptr;
+
     Color getDefaultColor(char lit);
 
     // ProtoObjMenu* objMenu = nullptr;

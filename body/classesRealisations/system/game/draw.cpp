@@ -140,6 +140,11 @@ void Game::draw()
 
             }
 
+        // if (this->gf->tc)
+        // {
+        //     ctx.FillRect(this->gf->tc->x + drawDeltaX, this->gf->tc->y + drawDeltaY, this->gf->cellSize, this->gf->cellSize, "red");
+        // }
+
 
     //     Unit *u = this->gf->focusUnit;
     //     if (u && u->cell)

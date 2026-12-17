@@ -78,7 +78,8 @@ void GameField::fieldClickControl()
             this->fieldClick == this->prevFieldClick)
         {
             this->fieldClick->isOneUnit = true;
-            console.log("one unit");
+            this->checkOneFieldClick();
+           // console.log("one unit");
         }
     }
 

@@ -32,7 +32,6 @@ void GameField::fieldClickControl()
 
         if (this->fieldClick->isZone)
         {
-            // this->fieldClick->isZoneCheckNeeded = true;
             delete this->fieldClick;
             this->fieldClick = nullptr;
             console.log("check zone");
@@ -52,7 +51,16 @@ void GameField::fieldClickControl()
             //  console.log("delete");
         }
         this->prevFieldClick = this->fieldClick;
-        //  this->fieldClick = nullptr;
+
+        if (this->prevFieldClick &&
+            this->prevFieldClick->cell->groundUnit &&
+            ((this->prevFieldClick->cell->groundUnit->canStandStill &&
+              this->prevFieldClick->cell->groundUnit->fraction &&
+              this->prevFieldClick->cell->groundUnit->fraction->control) ||
+             this->prevFieldClick->cell->groundUnit->canGiveGold))
+        {
+            this->prevFieldClick->prevTiks = this->prevFieldClick->time;
+        }
     }
 
     if (this->fieldClick)
@@ -79,7 +87,7 @@ void GameField::fieldClickControl()
         {
             this->fieldClick->isOneUnit = true;
             this->checkOneFieldClick();
-           // console.log("one unit");
+            // console.log("one unit");
         }
     }
 

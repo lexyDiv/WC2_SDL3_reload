@@ -131,7 +131,7 @@ public:
 
     int tiks = 0;
     int prevTiks = 0;
-    int time = 7;
+    int time = 5;
     bool up = false;
     double firstX, firstY, secX, secY, gabX, gabY;
     bool isZone = false;

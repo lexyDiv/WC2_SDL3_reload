@@ -128,6 +128,7 @@ public:
     };
     Point clickPoint;
     Cell *cell = nullptr;
+    Unit *unit = nullptr;
 
     int tiks = 0;
     int prevTiks = 0;
@@ -138,6 +139,7 @@ public:
     bool isZoneCheckNeeded = false;
     bool isDoubleClick = false;
     bool isOneUnit = false;
+    bool isQuickUnit = false;
     void moveControl(double cursorX, double cursorY, int minY, int maxX)
     {
 

@@ -26,6 +26,7 @@ void GameField::fieldClickControl()
         Cell *tc = this->field.getItemPtr(yIndex)->getItem(xIndex);
         this->fieldClick = new FieldClick(cx, cy);
         this->fieldClick->cell = tc;
+        this->checkOneFieldClick();
     }
     else if (clickLeftUp)
     {
@@ -52,14 +53,14 @@ void GameField::fieldClickControl()
         }
         this->prevFieldClick = this->fieldClick;
 
-        if (this->prevFieldClick &&
+        if (this->prevFieldClick && ///   QUICK HERE !!!!!!!!!!!
             this->prevFieldClick->cell->groundUnit &&
             ((this->prevFieldClick->cell->groundUnit->canStandStill &&
               this->prevFieldClick->cell->groundUnit->fraction &&
               this->prevFieldClick->cell->groundUnit->fraction->control) ||
              this->prevFieldClick->cell->groundUnit->canGiveGold))
         {
-            this->prevFieldClick->prevTiks = this->prevFieldClick->time;
+            this->prevFieldClick->prevTiks = this->prevFieldClick->time + 1;
         }
     }
 
@@ -86,7 +87,7 @@ void GameField::fieldClickControl()
             this->fieldClick == this->prevFieldClick)
         {
             this->fieldClick->isOneUnit = true;
-            this->checkOneFieldClick();
+            // this->checkOneFieldClick();
             // console.log("one unit");
         }
     }

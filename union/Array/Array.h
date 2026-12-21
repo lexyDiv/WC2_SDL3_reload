@@ -22,7 +22,7 @@ struct MinData
     double min = 0;
     int i = 0;
     int k = 0;
-     double dis = 0;
+    double dis = 0;
     Cell *cell = nullptr;
     Unit *unit = nullptr;
 };
@@ -35,7 +35,6 @@ struct MinDataC
     int k = 0;
     double dis = 0;
     Cell *cell = nullptr;
-
 };
 
 mutex savePushMT;
@@ -58,8 +57,6 @@ public:
 
     void push(T el);
     void savePush(T el);
-
-   
 
     void unshift(T el);
     T pop();
@@ -169,8 +166,6 @@ inline void Array<T>::savePush(T el)
     this->length = vec.size();
     savePushMT.unlock();
 }
-
-
 
 template <typename T>
 inline void Array<T>::unshift(T el)
@@ -506,7 +501,7 @@ inline MinData Array<T>::getMinDataU(function<double(Unit *item)> fn)
 template <typename T>
 inline MinDataC Array<T>::getMinDataC(function<double(Cell *item)> fn)
 {
-        MinDataC md;
+    MinDataC md;
     if (this->length)
     {
         md.cell = this->getItem(0);

@@ -16,7 +16,7 @@ void Game::create()
 
   Fraction *fraction = new Fraction;
   fraction->create(this, &orcs, "red");
-  fraction->control = false;
+  fraction->control = true;
   this->fractions.push(fraction);
 
 

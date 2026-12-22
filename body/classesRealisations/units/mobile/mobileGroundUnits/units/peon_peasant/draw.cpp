@@ -22,11 +22,18 @@ void Peon_peasant::draw()
           this->y + drawDeltaY - this->animCorrectionY, // 25
           this->drawGabaritX, this->drawGabaritY);
 
-     // ctx.DrawText(this->x + drawDeltaX, this->y + drawDeltaY + 10, 15, to_string(this->persNum));
-      // if (this->iNeedFreeWay)
-      // {
-      //   ctx.DrawText(this->x + drawDeltaX + 10, this->y + drawDeltaY + 10, 25, "F");
-      // }
+          if (this->focus)
+          {
+            ctx.StrokeRect(this->cell->x + drawDeltaX, this->cell->y + drawDeltaY, this->cell->gabX, this->cell->gabY, "red");
+          }
+        
+          // ctx.StrokeRect(this->cell->x + drawDeltaX, this->cell->y + drawDeltaY, this->cell->gabX, this->cell->gabY, "red");
+          // ctx.StrokeRect(this->x + drawDeltaX - this->animCorrectionX, this->y + drawDeltaY - this->animCorrectionY, this->drawGabaritX, this->drawGabaritY, "violet");
+          // ctx.FillRect(
+          //   this->x + drawDeltaX - this->animCorrectionX + this->drawGabaritX / 2,
+          //   this->y + drawDeltaY - this->animCorrectionY + this->drawGabaritY / 2, 
+          //   3, 3, "black");
+
     }
     else
     {

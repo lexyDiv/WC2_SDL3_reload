@@ -31,7 +31,8 @@ void GameField::fieldClickControl()
     else if (clickLeftUp)
     {
 
-        if (this->fieldClick->isZone)
+        if (this->fieldClick &&
+            this->fieldClick->isZone)
         {
             delete this->fieldClick;
             this->fieldClick = nullptr;

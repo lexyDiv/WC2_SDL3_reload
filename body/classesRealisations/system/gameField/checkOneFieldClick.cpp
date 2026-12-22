@@ -8,6 +8,7 @@ void GameField::checkOneFieldClick()
     Unit *fcgu = this->fieldClick->cell->groundUnit;
     Unit *fcfu = this->fieldClick->cell->flyUnit;
     Array<Unit *> units;
+    Array<MinData> dists;
 
     Unit *valideGU = fcgu && ((fcgu->fraction && fcgu->fraction->control) || fcgu->canGiveGold) ? fcgu : nullptr;
     Unit *valideFU = fcfu && fcfu->fraction && fcfu->fraction->control ? fcfu : nullptr;
@@ -15,7 +16,6 @@ void GameField::checkOneFieldClick()
     this->fieldClick->cell->aroundCells.forEach([this, &units](Cell *ac)
                                                 {
                                                     Unit *cgu = ac->groundUnit;
-                                                    Unit *cfu = ac->flyUnit;
 
                                                     if (cgu &&
                                                         cgu->prevCell == this->fieldClick->cell &&
@@ -23,14 +23,6 @@ void GameField::checkOneFieldClick()
                                                         cgu->fraction->control)
                                                     {
                                                         units.push(cgu);
-                                                    }
-
-                                                    if (cfu &&
-                                                        cfu->prevCell == this->fieldClick->cell &&
-                                                        cfu->fraction &&
-                                                        cfu->fraction->control)
-                                                    {
-                                                        units.push(cfu);
                                                     } });
     if (valideGU)
     {
@@ -42,8 +34,42 @@ void GameField::checkOneFieldClick()
         units.push(valideFU);
     }
 
-    
-   console.log(units.length);
+    units.forEach([this, &dists](Unit *u)
+                  {
+        PointF center = { x: u->x + drawDeltaX - u->animCorrectionX + u->drawGabaritX / 2, 
+                         y: u->y + drawDeltaY - u->animCorrectionY + u->drawGabaritY / 2 };
+
+        PointF click = { x: this->fieldClick->firstX, 
+                        y: this->fieldClick->firstY};  
+                        
+        Delta delta = getDeltas(&center, &click);
+        
+        double dis = getDis(&delta);
+        
+        MinData data;
+        data.dis = dis;
+        data.unit = u;
+        dists.push(data); });
+
+        dists.sort([](MinData &a, MinData &b){
+            return a.dis < b.dis;
+        });
+
+        if (units.length)
+        {
+           Unit *fu = dists.getItem(0).unit;
+           if (fu->canStandStill || fu->canGiveGold)
+           {
+               this->fieldClick->isQuickUnit = true;
+               this->fieldClick->unit = fu;
+           }
+           else
+           {
+               this->fieldClick->unit = fu;
+           }
+        }
+
+  
 
     // if (
     //     valideGU &&

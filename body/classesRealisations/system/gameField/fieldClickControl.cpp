@@ -39,6 +39,7 @@ void GameField::fieldClickControl()
             console.log("check zone");
         }
         else if (this->prevFieldClick &&
+                 this->prevFieldClick->unit &&
                  this->prevFieldClick->prevTiks <= this->prevFieldClick->time &&
                  this->fieldClick->tiks <= 3 &&
                  this->prevFieldClick->cell == this->fieldClick->cell)
@@ -54,15 +55,22 @@ void GameField::fieldClickControl()
         }
         this->prevFieldClick = this->fieldClick;
 
-        if (this->prevFieldClick && ///   QUICK HERE !!!!!!!!!!!
-            this->prevFieldClick->cell->groundUnit &&
-            ((this->prevFieldClick->cell->groundUnit->canStandStill &&
-              this->prevFieldClick->cell->groundUnit->fraction &&
-              this->prevFieldClick->cell->groundUnit->fraction->control) ||
-             this->prevFieldClick->cell->groundUnit->canGiveGold))
-        {
-            this->prevFieldClick->prevTiks = this->prevFieldClick->time + 1;
-        }
+        if (this->prevFieldClick &&
+            this->prevFieldClick->isQuickUnit)
+            {
+                this->prevFieldClick->prevTiks = this->prevFieldClick->time + 1;
+            }
+
+        // if (this->prevFieldClick && ///   QUICK HERE !!!!!!!!!!!
+        //     this->prevFieldClick->cell->groundUnit &&
+        //     ((this->prevFieldClick->cell->groundUnit->canStandStill &&
+        //       this->prevFieldClick->cell->groundUnit->fraction &&
+        //       this->prevFieldClick->cell->groundUnit->fraction->control) ||
+        //      this->prevFieldClick->cell->groundUnit->canGiveGold))
+        // {
+        //     this->prevFieldClick->prevTiks = this->prevFieldClick->time + 1;
+        //     console.log("quick");
+        // }
     }
 
     if (this->fieldClick)
@@ -81,6 +89,7 @@ void GameField::fieldClickControl()
         //  console.log(this->fieldClick->tiks);
 
         if (this->prevFieldClick &&
+            this->prevFieldClick->unit &&
             this->prevFieldClick->prevTiks > this->prevFieldClick->time &&
             !this->fieldClick->isZoneCheckNeeded &&
             !this->fieldClick->isDoubleClick &&
@@ -89,7 +98,7 @@ void GameField::fieldClickControl()
         {
             this->fieldClick->isOneUnit = true;
             // this->checkOneFieldClick();
-            // console.log("one unit");
+             console.log("one unit");
         }
     }
 

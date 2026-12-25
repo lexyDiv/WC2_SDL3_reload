@@ -140,6 +140,10 @@ void Game::draw()
 
             }
 
+            this->gf->zc.forEach([this, drawDeltaX, drawDeltaY](Cell *c){
+                ctx.StrokeRect(c->x + drawDeltaX, c->y + drawDeltaY, c->gabX, c->gabY, "red");
+            });
+
         // if (this->gf->tc)
         // {
         //     ctx.FillRect(this->gf->tc->x + drawDeltaX, this->gf->tc->y + drawDeltaY, this->gf->cellSize, this->gf->cellSize, "red");

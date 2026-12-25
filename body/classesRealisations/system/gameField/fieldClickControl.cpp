@@ -34,6 +34,7 @@ void GameField::fieldClickControl()
         if (this->fieldClick &&
             this->fieldClick->isZone)
         {
+            this->checkZoneFieldClick();
             delete this->fieldClick;
             this->fieldClick = nullptr;
             console.log("check zone");

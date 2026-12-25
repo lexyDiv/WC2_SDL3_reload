@@ -28,6 +28,7 @@ public:
     void fieldClickControl();
     void checkOneFieldClick();
     void checkZoneFieldClick();
+    Array<Cell *> zc;
     void getPathes(string *path, int type);
     void createClasters();
 
